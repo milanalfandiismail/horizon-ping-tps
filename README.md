@@ -14,22 +14,69 @@ A server-only native Horizon mod that adds live server TPS and player ping to th
 - **Horizon server:** `nightly-2026-12-20-c666da0` (`c666da0ce8ba97d5542e9d321d40f9df10455e29`), game `26.4.1`.
 - The exact build is pinned in `horizon-mod.toml` under `[native]`.
 - This is a **server-side mod** built into the server's standalone engine export. It is not installed by copying an `.hmod` into `mods/`.
+- An existing server folder containing `server.toml`, with `horizon-server` available on `PATH`.
+- To build: Git, Rust 1.95+, and `cargo-horizon-mod`.
 
 ## Quick start (Ubuntu / Linux server)
 
-The installer needs an existing server folder containing `server.toml` and `horizon-server` available on `PATH`. It can install the missing apt build/runtime packages, download and SHA-256-verify `horizon-launcher 0.2.111`, install the pinned Horizon server version, update `horizon-server`, reuse prepared game files (or run `horizon-launcher prepare --download`), build the standalone server export, set `engine.path`, and optionally restart.
+Run these commands in a normal Ubuntu terminal (not inside the Minecraft server console).
+
+### 1. Install Git and clone the repository
 
 ```bash
+apt-get update && apt-get install -y git
+cd ~
+git clone https://github.com/milanalfandiismail/horizon-ping-tps.git
+cd ~/horizon-ping-tps
 chmod +x install-mod.sh
+```
+
+If the repository is already cloned, update it instead:
+
+```bash
+cd ~/horizon-ping-tps
+git pull --ff-only
+```
+
+### 2. Make sure the build and server commands are available
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+horizon-server --version
+cargo horizon-mod --version
+```
+
+If `cargo horizon-mod` is not installed yet:
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source "$HOME/.cargo/env"
+cargo install --locked --git https://github.com/horizon-rust/horizon cargo-horizon-mod
+```
+
+### 3. Run the installer
+
+```bash
 ./install-mod.sh --server-dir "/path/to/your-server" --restart
 ```
 
-To keep another native server mod (for example SkinsRestorer) in the same export, pass its source folder with `--with-mod`:
+The installer can install missing apt build/runtime packages, download and SHA-256-verify `horizon-launcher 0.2.111`, install the pinned Horizon version, update `horizon-server`, reuse prepared game files (or run `horizon-launcher prepare --download`), build the standalone server export, set `engine.path`, and optionally restart. It does **not** install Git or Rust.
+
+If your server already uses another native mod such as **SkinsRestorer**, keep it in the same export by passing its source folder with `--with-mod`. Do not omit this on a server that already uses SkinsRestorer, otherwise the new export will only contain Ping & TPS.
 
 ```bash
+cd ~
+git clone https://github.com/milanalfandiismail/horizon-skinsrestorer.git
+cd ~/horizon-ping-tps
 ./install-mod.sh --server-dir "/path/to/your-server" \
   --with-mod "$HOME/horizon-skinsrestorer" \
   --restart
+```
+
+If the SkinsRestorer repository is already cloned, update it first:
+
+```bash
+git -C ~/horizon-skinsrestorer pull --ff-only
 ```
 
 Useful options:
@@ -45,17 +92,25 @@ The script points `engine.path` at the new export (default `~/horizon-ping-tps-e
 
 ## Quick start (Windows server)
 
-Run the PowerShell script for a server on the same Windows machine and architecture as the build:
+Run these commands in PowerShell on the same Windows machine and architecture as the server:
 
 ```powershell
+cd $HOME
+git clone https://github.com/milanalfandiismail/horizon-ping-tps.git
+cd horizon-ping-tps
+
 .\install-mod.ps1 -ServerDir C:\servers\my-server -Restart
 ```
+
+If the repository is already cloned, run `git pull --ff-only` in the repository folder first.
 
 Keep another native server mod in the same export:
 
 ```powershell
+git clone https://github.com/milanalfandiismail/horizon-skinsrestorer.git "$HOME\horizon-skinsrestorer"
+
 .\install-mod.ps1 -ServerDir C:\servers\my-server `
-  -WithMod C:\Projects\horizon-skinsrestorer `
+  -WithMod "$HOME\horizon-skinsrestorer" `
   -Restart
 ```
 
