@@ -41,9 +41,9 @@ git pull --ff-only
 ### 2. Make sure the build and server commands are available
 
 ```bash
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$HOME/.local/bin:$PATH"
 horizon-server --version
-cargo horizon-mod --version
+command -v cargo-horizon-mod
 ```
 
 If `cargo horizon-mod` is not installed yet:
