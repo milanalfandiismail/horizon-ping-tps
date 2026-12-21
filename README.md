@@ -11,7 +11,7 @@ A server-only native Horizon mod that adds live server TPS and player ping to th
 
 ## Requirements
 
-- **Horizon server:** `nightly-2026-12-20-c666da0` (`c666da0ce8ba97d5542e9d321d40f9df10455e29`), game `26.4.1`.
+- **Horizon server:** `nightly-2026-12-20-c666da0` (`c666da0ce8ba97d5542e9d321d40f9df10455e29`), game `26.3`.
 - The exact build is pinned in `horizon-mod.toml` under `[native]`.
 - This is a **server-side mod** built into the server's standalone engine export. It is not installed by copying an `.hmod` into `mods/`.
 - An existing server folder containing `server.toml`, with `horizon-server` available on `PATH`.
